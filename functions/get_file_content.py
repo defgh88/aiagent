@@ -7,8 +7,6 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     try:
         working_directory = os.path.abspath(working_directory)
         file_path = os.path.normpath(os.path.join(working_directory, file_path))
-        print(working_directory)
-        print(file_path)
         if os.path.commonpath([working_directory, file_path]) != working_directory:
             return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
         if not os.path.isfile(file_path):
