@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:
@@ -15,3 +17,26 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
         return f'Sucessfully wrote to "{file_path}" ({len(content)} characters written)'
     except Exception as e:  # noqa: BLE001 - tool boundary; errors are reported back to the LLM
         return f"Error: {e}"
+
+
+schema_write_file: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Write or overwrite file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path of file to write",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Content to write to file",
+                },
+            },
+            "required": ["file_path", "content"],
+        },
+    },
+}

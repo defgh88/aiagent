@@ -1,6 +1,8 @@
 import os
 import subprocess
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 
 def run_python_file(
     working_directory: str, file_path: str, args: list[str] | None = None
@@ -37,3 +39,26 @@ def run_python_file(
         return "/n".join(output)
     except Exception as e:  # noqa: BLE001 - tool boundary; errors are reported back to the LLM
         return f"Error: executing Python file: {e}"
+
+
+schema_run_python_file: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Execute Python file with option arguments",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path of file to execute",
+                },
+                "args": {
+                    "type": "list of strings or none",
+                    "description": "Optional arguments",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
