@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 from config import MAX_CHARS
 
 
@@ -22,3 +24,22 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         return file_content_string
     except Exception as e:  # noqa: BLE001 - tool boundary; errors are reported back to the LLM
         return f"Error: {e}"
+
+
+schema_get_file_content: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Prints file contents up to the first 10,000 characters",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path of file to be read",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}

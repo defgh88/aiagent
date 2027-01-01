@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 
 def get_files_info(working_directory: str, directory: str = ".") -> str:
     try:
@@ -22,3 +24,21 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
         return "\n".join(file_info)
     except Exception as e:  # noqa: BLE001 - tool boundary; errors are reported back to the LLM
         return f"Error: '{e}'"
+
+
+schema_get_files_info: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "get_files_info",
+        "description": "Lists files in a specified directory relative to the working directory, providing file size and directory status",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                },
+            },
+        },
+    },
+}
