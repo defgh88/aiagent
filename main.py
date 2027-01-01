@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
 
+from prompts import system_prompt
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chatbot")
@@ -23,7 +25,8 @@ def main() -> None:
     )
 
     messages: list[ChatCompletionMessageParam] = [
-        {"role": "user", "content": args.user_prompt}
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": args.user_prompt},
     ]
     if args.verbose:
         print(f"User prompt: {args.user_prompt}\n")
